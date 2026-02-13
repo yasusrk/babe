@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? ❤️</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #ffdae0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            transition: background-color 0.8s ease;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 350px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        #gifContainer { width: 200px; height: 200px; margin-bottom: 20px; }
+        img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+        h1 { color: #d63384; font-size: 22px; margin: 10px 0; line-height: 1.4; }
+        .btn-container { margin-top: 20px; display: flex; gap: 10px; align-items: center; justify-content: center; width: 100%; }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; z-index: 100; }
+        #noBtn { background-color: #888; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div id="gifContainer">
+            <img id="mainGif" src="https://uploads.onecompiler.io/44dfuttx3/44dgge6xv/bear.gif" alt="Jimmy's Valentine">
+        </div>
+
+        <h1 id="question">Jimmy, will you be my Valentine? ❤️</h1>
+
+        <div class="btn-container" id="btnWrapper">
+            <button id="yesBtn" onclick="handleYes()">Yes</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const questionText = document.getElementById('question');
+        const mainGif = document.getElementById('mainGif');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const btnWrapper = document.getElementById('btnWrapper');
+
+        const noGifs = [
+            "https://uploads.onecompiler.io/44dfuttx3/44dgge6xv/dudu-surprise.gif", 
+            "https://uploads.onecompiler.io/44dfuttx3/44dgge6xv/dudu-wearing-glasses-standing.gif",
+            "https://uploads.onecompiler.io/44dfuttx3/44dgge6xv/hi.gif",
+            "https://uploads.onecompiler.io/44dfuttx3/44dgge6xv/cry.gif",
+            "https://uploads.onecompiler.io/44dfuttx3/44dgge6xv/cry2.gif"
+        ];
+
+        const messages = [
+            "Soch lo... surprise hai!", 
+            "Swag toh dekho, 'No' kaise bol rahi hai", 
+            "Ek baar aur soch lo? Please Bubu", 
+            "Ab rona aa raha hai mujhe...", 
+            "Last chance... rula hi diya na?"
+        ];
+
+        function handleNo() {
+            if (noCount < messages.length) {
+                mainGif.src = noGifs[noCount];
+                questionText.innerHTML = messages[noCount];
+                
+                // Increase Yes button size
+                let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+                yesBtn.style.fontSize = (currentSize + 15) + "px";
+                yesBtn.style.padding = (currentSize / 2 + 5) + "px " + (currentSize + 20) + "px";
+                
+                noCount++;
+            }
+
+            if (noCount >= messages.length) {
+                noBtn.style.display = 'none';
+                questionText.innerHTML = "Ab toh 'Yes' hi bolna padega!";
+            }
+        }
+
+        function handleYes() {
+            // Permanently change text and GIF
+            questionText.innerHTML = "I know, you love me soooooo muchhhhh! ❤️";
+            mainGif.src = "https://uploads.onecompiler.io/44dfuttx3/44dgge6xv/kiss.gif"; 
+            
+            // Remove buttons completely
+            btnWrapper.innerHTML = ""; 
+            
+            // Background and Style changes
+            document.body.style.backgroundColor = "#ff4d6d";
+            questionText.style.color = "white";
+            questionText.style.fontSize = "26px";
+            
+            // Make the container transparent to look better
+            document.getElementById('mainContainer').style.background = "rgba(255, 255, 255, 0.2)";
+        }
+    </script>
+</body>
+</html>
